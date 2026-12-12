@@ -1,0 +1,239 @@
+{
+  "project": "Detection of Hallucinations by Contradiction",
+  "workstream": "WS1 - Data Selection and Preprocessing",
+  "owner": "Abdellah Elharrouach (Harouch)",
+  "random_seed": 42,
+  "language": {
+    "code": "en",
+    "name": "English",
+    "justification": "Matches microsoft/MiniLM-L12-H384-uncased (English uncased) and primary public benchmarks (HaluEval, SNLI, MultiNLI)."
+  },
+  "llm_generation_used": false,
+  "label_mapping": {
+    "0": "non_contradiction",
+    "1": "contradiction (positive class)"
+  },
+  "shapes_before_cleaning": {
+    "halueval_dialogue_raw_records": [
+      10000,
+      4
+    ],
+    "halueval_dialogue_expanded_pairs": [
+      20000,
+      3
+    ],
+    "snli_val_test_raw": [
+      20000,
+      3
+    ],
+    "multinli_val_raw": [
+      19647,
+      10
+    ],
+    "total_raw_candidate_pairs": 59647
+  },
+  "shape_after_cleaning": [
+    18000,
+    6
+  ],
+  "columns": {
+    "id": "object",
+    "context": "object",
+    "response": "object",
+    "label": "int64",
+    "label_text": "object",
+    "source": "object"
+  },
+  "label_distribution": {
+    "counts": {
+      "0": 9000,
+      "1": 9000
+    },
+    "proportions": {
+      "0": 0.5,
+      "1": 0.5
+    },
+    "by_label_text": {
+      "non_contradiction": 9000,
+      "contradiction": 9000
+    }
+  },
+  "source_distribution": {
+    "halueval_dialogue": 6000,
+    "snli": 6000,
+    "multinli": 6000
+  },
+  "source_by_label": {
+    "halueval_dialogue": {
+      "0": 3000,
+      "1": 3000
+    },
+    "multinli": {
+      "0": 3000,
+      "1": 3000
+    },
+    "snli": {
+      "0": 3000,
+      "1": 3000
+    }
+  },
+  "text_length_word_stats": {
+    "context": {
+      "min": 1,
+      "median": 21.0,
+      "mean": 35.72,
+      "p95": 93.0,
+      "max": 199
+    },
+    "response": {
+      "min": 1,
+      "median": 9.0,
+      "mean": 11.34,
+      "p95": 26.0,
+      "max": 90
+    },
+    "combined_context_plus_response": {
+      "min": 2,
+      "median": 31.0,
+      "mean": 47.06,
+      "p95": 113.0,
+      "max": 217
+    }
+  },
+  "integrity_checks": {
+    "missing_values": 0,
+    "duplicate_pairs": 0,
+    "unique_normalized_contexts": 18000,
+    "zero_context_overlap": true
+  },
+  "removal_log": [
+    {
+      "source": "halueval_dialogue",
+      "step": "knowledge_dedup_records",
+      "rows_before": 20000,
+      "rows_after": 18384,
+      "rows_removed": 1616,
+      "reason": "Drop records sharing identical normalized Wikipedia knowledge facts"
+    },
+    {
+      "source": "halueval_dialogue",
+      "step": "single_pair_per_context",
+      "rows_before": 18384,
+      "rows_after": 9192,
+      "rows_removed": 9192,
+      "reason": "Keep 1 pair per unique context (eliminates same-context leakage across splits)"
+    },
+    {
+      "source": "halueval_dialogue",
+      "step": "invalid_or_empty_text",
+      "rows_before": 9192,
+      "rows_after": 9192,
+      "rows_removed": 0,
+      "reason": "Drop null, empty, too-short, or context==response"
+    },
+    {
+      "source": "halueval_dialogue",
+      "step": "exact_pair_dedup",
+      "rows_before": 9192,
+      "rows_after": 9192,
+      "rows_removed": 0,
+      "reason": "Drop exact duplicate (context, response) pairs"
+    },
+    {
+      "source": "snli",
+      "step": "drop_unlabeled",
+      "rows_before": 20000,
+      "rows_after": 19666,
+      "rows_removed": 334,
+      "reason": "Remove unlabeled/no-consensus examples (label == -1)"
+    },
+    {
+      "source": "snli",
+      "step": "drop_neutral_class",
+      "rows_before": 19666,
+      "rows_after": 13212,
+      "rows_removed": 6454,
+      "reason": "Remove unsuitable neutral examples (label == 1)"
+    },
+    {
+      "source": "snli",
+      "step": "invalid_or_empty_text",
+      "rows_before": 13212,
+      "rows_after": 13208,
+      "rows_removed": 4,
+      "reason": "Drop null, empty, too-short, or context==response"
+    },
+    {
+      "source": "snli",
+      "step": "exact_pair_dedup",
+      "rows_before": 13208,
+      "rows_after": 13206,
+      "rows_removed": 2,
+      "reason": "Drop exact duplicate (context, response) pairs"
+    },
+    {
+      "source": "snli",
+      "step": "single_pair_per_context",
+      "rows_before": 13206,
+      "rows_after": 6607,
+      "rows_removed": 6599,
+      "reason": "Keep 1 pair per unique premise (prevents premise leakage across splits)"
+    },
+    {
+      "source": "multinli",
+      "step": "drop_unlabeled",
+      "rows_before": 19647,
+      "rows_after": 19647,
+      "rows_removed": 0,
+      "reason": "Remove unlabeled/no-consensus examples (label == -1)"
+    },
+    {
+      "source": "multinli",
+      "step": "drop_neutral_class",
+      "rows_before": 19647,
+      "rows_after": 13395,
+      "rows_removed": 6252,
+      "reason": "Remove unsuitable neutral examples (label == 1)"
+    },
+    {
+      "source": "multinli",
+      "step": "invalid_or_empty_text",
+      "rows_before": 13395,
+      "rows_after": 13380,
+      "rows_removed": 15,
+      "reason": "Drop null, empty, too-short, or context==response"
+    },
+    {
+      "source": "multinli",
+      "step": "exact_pair_dedup",
+      "rows_before": 13380,
+      "rows_after": 13378,
+      "rows_removed": 2,
+      "reason": "Drop exact duplicate (context, response) pairs"
+    },
+    {
+      "source": "multinli",
+      "step": "single_pair_per_context",
+      "rows_before": 13378,
+      "rows_after": 6616,
+      "rows_removed": 6762,
+      "reason": "Keep 1 pair per unique premise (prevents premise leakage across splits)"
+    },
+    {
+      "source": "combined",
+      "step": "cross_source_context_dedup",
+      "rows_before": 22415,
+      "rows_after": 22415,
+      "rows_removed": 0,
+      "reason": "Remove any cross-source duplicate normalized contexts"
+    },
+    {
+      "source": "combined",
+      "step": "balanced_stratified_cap",
+      "rows_before": 22415,
+      "rows_after": 18000,
+      "rows_removed": 4415,
+      "reason": "Sample exact 3000 per (source, label) with SEED=42"
+    }
+  ]
+}
