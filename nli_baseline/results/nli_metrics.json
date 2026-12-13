@@ -1,0 +1,150 @@
+{
+    "model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "language": "english",
+    "task": "binary_contradiction_detection",
+    "classes": {
+        "0": "non_contradiction",
+        "1": "contradiction"
+    },
+    "threshold": 0.05,
+    "seed": 42,
+    "device": "cuda",
+    "batch_size": 16,
+    "max_length": 256,
+    "validation": {
+        "overall": {
+            "total_samples": 2700,
+            "accuracy": 0.8759259259259259,
+            "precision": 0.9176954732510288,
+            "recall": 0.825925925925926,
+            "f1_score": 0.8693957115009746,
+            "false_positive_rate": 0.07407407407407407,
+            "confusion_matrix": {
+                "TN": 1250,
+                "FP": 100,
+                "FN": 235,
+                "TP": 1115
+            },
+            "mean_latency_ms": 10.178918477777906,
+            "total_inference_seconds": 27.483079890000344
+        },
+        "per_source": {
+            "halueval_dialogue": {
+                "total_samples": 900,
+                "accuracy": 0.6933333333333334,
+                "precision": 0.757396449704142,
+                "recall": 0.5688888888888889,
+                "f1_score": 0.649746192893401,
+                "false_positive_rate": 0.18222222222222223,
+                "confusion_matrix": {
+                    "TN": 368,
+                    "FP": 82,
+                    "FN": 194,
+                    "TP": 256
+                },
+                "mean_latency_ms": 10.480839371088106,
+                "total_inference_seconds": 9.432755433979295
+            },
+            "multinli": {
+                "total_samples": 900,
+                "accuracy": 0.9755555555555555,
+                "precision": 0.9755555555555555,
+                "recall": 0.9755555555555555,
+                "f1_score": 0.9755555555555555,
+                "false_positive_rate": 0.024444444444444446,
+                "confusion_matrix": {
+                    "TN": 439,
+                    "FP": 11,
+                    "FN": 11,
+                    "TP": 439
+                },
+                "mean_latency_ms": 10.109039880370494,
+                "total_inference_seconds": 9.098135892333445
+            },
+            "snli": {
+                "total_samples": 900,
+                "accuracy": 0.9588888888888889,
+                "precision": 0.9836065573770492,
+                "recall": 0.9333333333333333,
+                "f1_score": 0.9578107183580388,
+                "false_positive_rate": 0.015555555555555555,
+                "confusion_matrix": {
+                    "TN": 443,
+                    "FP": 7,
+                    "FN": 30,
+                    "TP": 420
+                },
+                "mean_latency_ms": 9.94687618187511,
+                "total_inference_seconds": 8.9521885636876
+            }
+        }
+    },
+    "test": {
+        "overall": {
+            "total_samples": 2700,
+            "accuracy": 0.8696296296296296,
+            "precision": 0.912396694214876,
+            "recall": 0.8177777777777778,
+            "f1_score": 0.8625,
+            "false_positive_rate": 0.07851851851851852,
+            "confusion_matrix": {
+                "TN": 1244,
+                "FP": 106,
+                "FN": 246,
+                "TP": 1104
+            },
+            "mean_latency_ms": 10.609559927037127,
+            "total_inference_seconds": 28.645811803000246
+        },
+        "per_source": {
+            "halueval_dialogue": {
+                "total_samples": 900,
+                "accuracy": 0.6911111111111111,
+                "precision": 0.75,
+                "recall": 0.5733333333333334,
+                "f1_score": 0.6498740554156172,
+                "false_positive_rate": 0.19111111111111112,
+                "confusion_matrix": {
+                    "TN": 364,
+                    "FP": 86,
+                    "FN": 192,
+                    "TP": 258
+                },
+                "mean_latency_ms": 10.820280184027887,
+                "total_inference_seconds": 9.738252165625097
+            },
+            "multinli": {
+                "total_samples": 900,
+                "accuracy": 0.9688888888888889,
+                "precision": 0.9773755656108597,
+                "recall": 0.96,
+                "f1_score": 0.968609865470852,
+                "false_positive_rate": 0.022222222222222223,
+                "confusion_matrix": {
+                    "TN": 440,
+                    "FP": 10,
+                    "FN": 18,
+                    "TP": 432
+                },
+                "mean_latency_ms": 10.417464780347217,
+                "total_inference_seconds": 9.375718302312494
+            },
+            "snli": {
+                "total_samples": 900,
+                "accuracy": 0.9488888888888889,
+                "precision": 0.9764150943396226,
+                "recall": 0.92,
+                "f1_score": 0.9473684210526315,
+                "false_positive_rate": 0.022222222222222223,
+                "confusion_matrix": {
+                    "TN": 440,
+                    "FP": 10,
+                    "FN": 36,
+                    "TP": 414
+                },
+                "mean_latency_ms": 10.590934816736276,
+                "total_inference_seconds": 9.53184133506265
+            }
+        }
+    }
+}
