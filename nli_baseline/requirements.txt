@@ -1,0 +1,10 @@
+torch
+transformers
+sentencepiece
+protobuf
+accelerate
+numpy
+pandas
+scikit-learn
+tqdm
+matplotlib
